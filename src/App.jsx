@@ -1,5 +1,6 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import LatestNews from "./components/LatestNews";
 
 import { featuredArticle } from "./data/featuredArticle";
 
@@ -7,7 +8,6 @@ import "./App.css";
 
 const upcomingSections = [
   {
-    id: "latest-news",
     title: "Latest Cybersecurity News",
   },
   {
@@ -35,6 +35,8 @@ function App() {
 
       <main>
         <Hero article={featuredArticle} />
+
+        <LatestNews />
 
         {upcomingSections.map((section) => (
           <section

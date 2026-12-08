@@ -1,12 +1,31 @@
 import "./ArticleCard.css";
 
 function ArticleCard({ article }) {
-  const formattedDate = new Intl.DateTimeFormat("en-US", {
+  const publicationDate = parsePublicationDate(article.publishedAt);
+
+  const publicationDateFormatter = new Intl.DateTimeFormat("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
     timeZone: "UTC",
-  }).format(new Date(`${article.publishedAt}T00:00:00Z`));
+  });
+
+  function parsePublicationDate(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      return null;
+    }
+
+    const date = new Date(`${value}T00:00:00Z`);
+
+    if (
+      !Number.isFinite(date.getTime()) ||
+      date.toISOString().slice(0, 10) !== value
+    ) {
+      return null;
+    }
+
+    return date;
+  }
 
   return (
     <article className="article-card">
@@ -33,7 +52,13 @@ function ArticleCard({ article }) {
         <div className="article-card-meta">
           <span>{article.source}</span>
 
-          <time dateTime={article.publishedAt}>{formattedDate}</time>
+          {publicationDate ? (
+            <time dateTime={article.publishedAt}>
+              {publicationDateFormatter.format(publicationDate)}
+            </time>
+          ) : (
+            <span>Publication date unavailable</span>
+          )}
         </div>
 
         {article.url ? (
