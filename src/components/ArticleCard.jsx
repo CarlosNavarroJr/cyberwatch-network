@@ -35,7 +35,7 @@ function ArticleCard({ article }) {
         {article.imageUrl ? (
           <img src={article.imageUrl} alt="" loading="lazy" />
         ) : (
-          <div className="article-card-placeholder">
+          <div className="article-card-placeholder" aria-hidden="true">
             <span aria-hidden="true">◇</span>
             <span>{article.category}</span>
           </div>
@@ -65,6 +65,7 @@ function ArticleCard({ article }) {
           <a
             href={article.url}
             className="article-card-link"
+            aria-label={`Read original article: ${article.title} (opens in a new tab)`}
             target="_blank"
             rel="noopener noreferrer"
           >

@@ -3,7 +3,7 @@ export const newsArticles = [
     id: "demo-001",
     title: "Understanding Modern Ransomware Threats",
     description:
-      "An over of common ransomware tactics and the security practices organizations use to reduce risk.",
+      "An overview of common ransomware tactics and the security practices organizations use to reduce risk.",
     category: "Ransomware",
     source: "CyberWatch Demo",
     publishedAt: "2026-11-20",
@@ -68,7 +68,7 @@ export const newsArticles = [
     source: "CyberWatch Demo",
     publishedAt: "",
     imageUrl: null,
-    visual: "ransomware",
+    visual: "intelligence",
     url: "",
   },
 ];

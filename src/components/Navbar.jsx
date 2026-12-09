@@ -54,7 +54,7 @@ function Navbar() {
             <path d="m9 12 2 2 4-4" />
           </svg>
 
-          <span className="navbar-tagline">
+          <span className="navbar-brand-text">
             <span className="navbar-brand-name">
               CyberWatch<span>Network</span>
             </span>
