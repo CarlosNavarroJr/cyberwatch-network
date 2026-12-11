@@ -1,8 +1,20 @@
+import { useState } from "react";
+
 import ArticleCard from "./ArticleCard";
+import NewsCategories from "./NewsCategories";
+
 import { newsArticles } from "../data/newsArticles";
+
 import "./LatestNews.css";
 
 function LatestNews() {
+  const [selectedCategory, setSelectedCategory] = useState("All News");
+
+  const filteredArticles =
+    selectedCategory === "All News"
+      ? newsArticles
+      : newsArticles.filter((article) => article.category === selectedCategory);
+
   return (
     <section
       id="latest-news"
@@ -27,9 +39,18 @@ function LatestNews() {
           </div>
         </div>
 
-        {newsArticles.length > 0 ? (
+        <NewsCategories
+          selectedCategory={selectedCategory}
+          onCategoryChange={setSelectedCategory}
+        />
+
+        <p className="latest-news-results" role="status" aria-live="polite">
+          Showing {filteredArticles.length} of {newsArticles.length} articles
+        </p>
+
+        {filteredArticles.length > 0 ? (
           <div className="latest-news-grid">
-            {newsArticles.map((article) => (
+            {filteredArticles.map((article) => (
               <ArticleCard key={article.id} article={article} />
             ))}
           </div>

@@ -8,10 +8,6 @@ import "./App.css";
 
 const upcomingSections = [
   {
-    id: "categories",
-    title: "News Categories",
-  },
-  {
     id: "videos",
     title: "CyberWatch Videos",
   },

@@ -3,7 +3,7 @@ export const newsCategories = [
   "Data Breaches",
   "Vulnerabilities",
   "Malware",
-  "Ransomeware",
+  "Ransomware",
   "Threat Intelligence",
   "Cloud Security",
 ];
