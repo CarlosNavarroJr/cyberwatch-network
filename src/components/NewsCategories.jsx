@@ -17,7 +17,7 @@ function NewsCategories({ selectedCategory, onCategoryChange }) {
       <div
         className="news-categories-list"
         role="group"
-        aria-label="Filler news by category"
+        aria-label="Filter news by category"
       >
         {newsCategories.map((category) => (
           <button

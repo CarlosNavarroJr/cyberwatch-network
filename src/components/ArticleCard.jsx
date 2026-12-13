@@ -69,7 +69,7 @@ function ArticleCard({ article }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Read original target
+            Read Original Article
             <span aria-hidden="true">↗</span>
           </a>
         ) : (

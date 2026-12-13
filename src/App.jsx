@@ -2,21 +2,14 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import LatestNews from "./components/LatestNews";
 import VideoGallery from "./components/VideoGallery";
+import Newsletter from "./components/Newsletter";
+import About from "./components/About";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 import { featuredArticle } from "./data/featuredArticle";
 
 import "./App.css";
-
-const upcomingSections = [
-  {
-    id: "about",
-    title: "About CyberWatchNetwork",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-  },
-];
 
 function App() {
   return (
@@ -30,22 +23,14 @@ function App() {
 
         <VideoGallery />
 
-        {upcomingSections.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            className="section placeholder-section"
-          >
-            <div className="container">
-              <h2 className="section-title">{section.title}</h2>
+        <Newsletter />
 
-              <p className="section-description">
-                Coming in an upcoming development step
-              </p>
-            </div>
-          </section>
-        ))}
+        <About />
+
+        <Contact />
       </main>
+
+      <Footer />
     </div>
   );
 }

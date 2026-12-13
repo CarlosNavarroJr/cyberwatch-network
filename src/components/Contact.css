@@ -1,0 +1,23 @@
+.contact {
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.contact-content {
+  text-align: center;
+}
+
+.contact-content .section-title {
+  margin-bottom: 1rem;
+}
+
+.contact-content .section-description {
+  margin-inline: auto;
+}
+
+.contact-notice {
+  max-width: 600px;
+  margin: 1.5rem auto 0;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+}

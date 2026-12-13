@@ -1,6 +1,6 @@
 import "./VideoCard.css";
 
-function VideoCard(video) {
+function VideoCard({ video }) {
   const isPublished = Boolean(video.videoUrl);
 
   return (
@@ -24,7 +24,7 @@ function VideoCard(video) {
         )}
       </div>
 
-      <div className="video-card-title">
+      <div className="video-card-content">
         <span className="video-card-category">{video.category}</span>
 
         <h3 className="video-card-title">{video.title}</h3>
@@ -45,12 +45,13 @@ function VideoCard(video) {
             href={video.videoUrl}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`Watch Video: ${video.title} (open in a new tab)`}
           >
             Watch Video
             <span aria-hidden="true">↗</span>
           </a>
         ) : (
-          <span>Coming Soon</span>
+          <span className="video-card-coming-soon">Coming Soon</span>
         )}
       </div>
     </article>
