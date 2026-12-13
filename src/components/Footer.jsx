@@ -1,13 +1,6 @@
-import "./Footer.css";
+import { navigationLinks } from "../data/navigation";
 
-const footerLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Latest News", href: "#latest-news" },
-  { label: "Categories", href: "#categories" },
-  { label: "Videos", href: "#videos" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
+import "./Footer.css";
 
 function Footer() {
   const currentYear = new Date().getFullYear();
@@ -31,7 +24,7 @@ function Footer() {
             <h2>Quick Links</h2>
 
             <ul>
-              {footerLinks.map((link) => (
+              {navigationLinks.map((link) => (
                 <li key={link.href}>
                   <a href={link.href}>{link.label}</a>
                 </li>

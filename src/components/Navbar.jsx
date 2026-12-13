@@ -1,14 +1,7 @@
 import { useEffect, useState } from "react";
-import "./Navbar.css";
+import { navigationLinks } from "../data/navigation";
 
-const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Latest News", href: "#latest-news" },
-  { label: "Categories", href: "#categories" },
-  { label: "Videos", href: "#videos" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
+import "./Navbar.css";
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -84,7 +77,7 @@ function Navbar() {
           aria-label="Main navigation"
         >
           <ul className="navbar-links">
-            {navLinks.map((link) => (
+            {navigationLinks.map((link) => (
               <li key={link.href}>
                 <a href={link.href} className="navbar-link" onClick={closeMenu}>
                   {link.label}
