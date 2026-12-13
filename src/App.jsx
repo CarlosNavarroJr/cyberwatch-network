@@ -1,16 +1,13 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import LatestNews from "./components/LatestNews";
+import VideoGallery from "./components/VideoGallery";
 
 import { featuredArticle } from "./data/featuredArticle";
 
 import "./App.css";
 
 const upcomingSections = [
-  {
-    id: "videos",
-    title: "CyberWatch Videos",
-  },
   {
     id: "about",
     title: "About CyberWatchNetwork",
@@ -30,6 +27,8 @@ function App() {
         <Hero article={featuredArticle} />
 
         <LatestNews />
+
+        <VideoGallery />
 
         {upcomingSections.map((section) => (
           <section
