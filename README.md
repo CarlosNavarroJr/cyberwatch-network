@@ -1,38 +1,85 @@
 # CyberWatchNetwork
 
-A cybersecurity news and media platform built with React, Node.js, and Express. This website is for displaying media about cybersecurity news and keep viewers up to date of breaches and cyber attacks.
+A cybersecurity news and media platform built with React,
+Vite, JavaScript, and CSS.
 
 ## Project Overview
 
-CyberWatchNetwork aggregates cybersecurity news from trusted RSS sources, organizes articles by category, and provides an interface for discovering security threats and industry developments.
+CyberWatchNetwork is a developing cybersecurity news
+aggregation and educational media platform.
 
-## Planned MVP Features
+The application will collect news from trusted cybersecurity
+RSS sources and organize stories by category.
+
+## Current Features
 
 - Responsive cybersecurity news homepage
-- Automated RSS news aggregation
-- Featured and latest news sections
-- Category filtering and article search
-- Video and vlog section
-- Links to original news sources
+- Featured security resource section
+- Reusable news article cards
+- Interactive article category filtering
+- Cybersecurity video gallery
+- Newsletter launch announcement
+- About and Contact sections
+- Responsive desktop and mobile navigation
 
 ## Technology Stack
 
-**Frontend:** React, Vite, JavaScript, CSS
+### Frontend
 
-**Backend:** Node.js, Express
+- React
+- Vite
+- JavaScript
+- CSS
 
-**Version Control:** Git and GitHub
+### Planned Backend
 
-**Deployment:** Hostinger (planned)
+- Node.js
+- Express
+- RSS feed parsing
 
-## Project Structure
+## Getting Started
 
-- `client/` — React frontend
-- `server/` — Backend API (planned)
+### Requirements
 
-## Current Status
+- Node.js and npm
+- Git
 
-Phase 1 — Initial project setup and architecture.
+### Installation
+
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd CyberWatchNetwork/client
+npm install
+npm run dev
+```
+
+Open the local URL displayed by Vite.
+
+## Project Status
+
+Phase 2: Frontend implementation completed.
+
+The application currently uses demonstration article
+and video data.
+
+Live RSS aggregation will be implemented in Phase 3.
+
+## Development Roadmap
+
+- [x] Phase 1: Project setup
+- [x] Phase 2: Frontend implementation
+- [ ] Phase 3: RSS backend integration
+- [ ] Phase 4: News discovery improvements
+- [ ] Phase 5: Testing and security
+- [ ] Phase 6: Production deployment
+- [ ] Phase 7: Future expansion
+
+## Content Attribution
+
+CyberWatchNetwork is being developed as a news aggregator.
+Articles from third-party publishers will link to their
+original sources. Full publisher content will not be
+republished without appropriate permission.
 
 ## Roadmap
 
