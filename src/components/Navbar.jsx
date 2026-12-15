@@ -1,31 +1,33 @@
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { navigationLinks } from "../data/navigation";
 
 import "./Navbar.css";
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuToggleRef = useRef(null);
 
-  useEffect(() => {
-    function handleKeyDown(event) {
-      if (event.key === "Escape") {
-        setIsMenuOpen(false);
-      }
+  function handleKeyDown(event) {
+    if (event.key !== "Escape" || !isMenuOpen) {
+      return;
     }
 
-    document.addEventListener("keydown", handleKeyDown);
+    const menuToggle = menuToggleRef.current;
 
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
+    if (!menuToggle || menuToggle.getClientRects().length === 0) {
+      return;
+    }
+
+    closeMenu();
+    menuToggle.focus();
+  }
 
   function closeMenu() {
     setIsMenuOpen(false);
   }
 
   return (
-    <header className="site-header">
+    <header className="site-header" onKeyDown={handleKeyDown}>
       <div className="container navbar">
         <a
           href="#home"
@@ -59,6 +61,7 @@ function Navbar() {
         </a>
 
         <button
+          ref={menuToggleRef}
           className="navbar-toggle"
           type="button"
           aria-label={
@@ -66,7 +69,7 @@ function Navbar() {
           }
           aria-expanded={isMenuOpen}
           aria-controls="primary-navigation"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          onClick={() => setIsMenuOpen((wasOpen) => !wasOpen)}
         >
           <span aria-hidden="true">{isMenuOpen ? "x" : "☰"}</span>
         </button>

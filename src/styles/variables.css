@@ -28,4 +28,7 @@
   --radius-lg: 18px;
 
   --transition-fast: 0.2s ease;
+
+  /* Mobile Navbar */
+  --mobile-navbar-min-height: 72px;
 }

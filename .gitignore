@@ -53,6 +53,11 @@ $RECYCLE.BIN/
 !.env.sample
 !.env.template
 
+.envrc
+/.aws/credentials
+/credentials.json
+/service-account.json
+
 *.pem
 *.key
 *.p12

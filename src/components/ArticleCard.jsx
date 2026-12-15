@@ -1,14 +1,14 @@
 import "./ArticleCard.css";
 
+const publicationDateFormatter = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
 function ArticleCard({ article }) {
   const publicationDate = parsePublicationDate(article.publishedAt);
-
-  const publicationDateFormatter = new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  });
 
   function parsePublicationDate(value) {
     if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {

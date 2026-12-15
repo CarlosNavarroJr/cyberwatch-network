@@ -47,9 +47,9 @@ RSS sources and organize stories by category.
 ### Installation
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd CyberWatchNetwork/client
-npm install
+git clone git@github.com:CarlosNavarroJr/cyberwatch-network.git
+cd cyberwatch-network
+npm ci
 npm run dev
 ```
 
