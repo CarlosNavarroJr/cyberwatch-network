@@ -1,5 +1,7 @@
+export const ALL_NEWS_CATEGORY = "All News";
+
 export const newsCategories = [
-  "All News",
+  ALL_NEWS_CATEGORY,
   "Data Breaches",
   "Vulnerabilities",
   "Malware",

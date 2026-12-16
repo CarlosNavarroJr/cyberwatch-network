@@ -20,11 +20,6 @@ function About() {
             Our goal is to bring together trusted cybersecurity headlines,
             security guidance, and educational video content in one place.
           </p>
-
-          <p>
-            Discover reporting and guidance from established cybersecurity
-            publishers.
-          </p>
         </div>
 
         <div className="about-highlights">

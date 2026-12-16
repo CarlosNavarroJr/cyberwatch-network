@@ -4,14 +4,15 @@ import ArticleCard from "./ArticleCard";
 import NewsCategories from "./NewsCategories";
 
 import { newsArticles } from "../data/newsArticles";
+import { ALL_NEWS_CATEGORY } from "../data/categories";
 
 import "./LatestNews.css";
 
 function LatestNews() {
-  const [selectedCategory, setSelectedCategory] = useState("All News");
+  const [selectedCategory, setSelectedCategory] = useState(ALL_NEWS_CATEGORY);
 
   const filteredArticles =
-    selectedCategory === "All News"
+    selectedCategory === ALL_NEWS_CATEGORY
       ? newsArticles
       : newsArticles.filter((article) => article.category === selectedCategory);
 
@@ -34,7 +35,7 @@ function LatestNews() {
             </p>
 
             <p className="latest-news-notice">
-              Demo articles — live RSS feeds coming in Phase 3.
+              Demo articles — live RSS feeds coming soon
             </p>
           </div>
         </div>
