@@ -1,4 +1,5 @@
 import express from "express";
+import newsRoutes from "./routes/newsRoutes.js";
 
 const app = express();
 
@@ -10,5 +11,7 @@ app.get("/api/health", (req, res) => {
     service: "CyberWatchNetwork API",
   });
 });
+
+app.use("/api/news", newsRoutes);
 
 export default app;
