@@ -1,7 +1,7 @@
-import { sampleArticles } from "../data/sampleArticles.js";
+import { fetchRssArticles } from "./rssService.js";
 
-export function getNewsArticles() {
-  return sampleArticles.map((article) => ({
-    ...article,
-  }));
+export async function getNewsArticles() {
+  const articles = await fetchRssArticles();
+
+  return articles;
 }
