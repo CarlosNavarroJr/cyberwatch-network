@@ -5,7 +5,7 @@ const router = Router();
 
 router.get("/", async (req, res) => {
   try {
-    const articles = getNewsArticles();
+    const articles = await getNewsArticles();
 
     res.status(200).json({
       success: true,
