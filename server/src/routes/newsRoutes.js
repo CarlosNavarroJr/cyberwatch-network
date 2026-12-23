@@ -5,19 +5,30 @@ const router = Router();
 
 router.get("/", async (req, res) => {
   try {
-    const articles = await getNewsArticles();
+    const result = await getNewsArticles();
 
-    res.status(200).json({
+    if (result.allFailed) {
+      return res.status(502).json({
+        success: false,
+        message: "All cybersecurity news sources are unavailable.",
+        count: 0,
+        articles: [],
+        sources: result.sources,
+      });
+    }
+
+    return res.status(200).json({
       success: true,
-      count: articles.length,
-      articles,
+      count: result.articles.length,
+      articles: result.articles,
+      sources: result.sources,
     });
   } catch (error) {
-    console.error("RSS news fetch failed:", error.message);
+    console.error("News aggregation error:", error);
 
-    res.status(502).json({
+    return res.status(500).json({
       success: false,
-      message: "Unable to retrieve cybersecurity news.",
+      message: "Unable to process cybersecurity news.",
       count: 0,
       articles: [],
     });
