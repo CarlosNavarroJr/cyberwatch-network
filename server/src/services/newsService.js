@@ -1,5 +1,6 @@
 import { rssSources } from "../config/rssSources.js";
 import { fetchRssArticles } from "./rssService.js";
+import { categorizeArticle } from "./categoryService.js";
 
 function normalizeDuplicateKey(url) {
   const parsedUrl = new URL(url);
@@ -67,11 +68,17 @@ export async function getNewsArticles() {
   });
 
   const uniqueArticles = removeDuplicates(articles);
+  const categorizedArticles = uniqueArticles.map((article) => ({
+    ...article,
+    category: categorizeArticle(article),
+  }));
 
-  uniqueArticles.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  categorizedArticles.sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt),
+  );
 
   return {
-    articles: uniqueArticles,
+    articles: categorizedArticles,
     sources,
     allFailed: results.every((result) => result.status === "rejected"),
   };
