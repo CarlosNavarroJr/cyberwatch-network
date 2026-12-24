@@ -14,6 +14,7 @@ router.get("/", async (req, res) => {
         count: 0,
         articles: [],
         sources: result.sources,
+        cache: result.cache,
       });
     }
 
@@ -22,6 +23,7 @@ router.get("/", async (req, res) => {
       count: result.articles.length,
       articles: result.articles,
       sources: result.sources,
+      cache: result.cache,
     });
   } catch (error) {
     console.error("News aggregation error:", error);

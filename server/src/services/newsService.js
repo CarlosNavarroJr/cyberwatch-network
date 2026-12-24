@@ -1,6 +1,7 @@
 import { rssSources } from "../config/rssSources.js";
 import { fetchRssArticles } from "./rssService.js";
 import { categorizeArticle } from "./categoryService.js";
+import { getCachedNews } from "./newsCache.js";
 
 function normalizeDuplicateKey(url) {
   const parsedUrl = new URL(url);
@@ -37,7 +38,7 @@ function removeDuplicates(articles) {
   });
 }
 
-export async function getNewsArticles() {
+async function loadFreshNewsArticles() {
   const results = await Promise.allSettled(
     rssSources.map((source) => fetchRssArticles(source)),
   );
@@ -57,7 +58,7 @@ export async function getNewsArticles() {
         count: result.value.length,
       });
     } else {
-      console.error(`RSS feed failed (${(source, name)}):`, result.reason);
+      console.error(`RSS feed failed (${source.name}):`, result.reason);
 
       sources.push({
         name: source.name,
@@ -68,6 +69,7 @@ export async function getNewsArticles() {
   });
 
   const uniqueArticles = removeDuplicates(articles);
+
   const categorizedArticles = uniqueArticles.map((article) => ({
     ...article,
     category: categorizeArticle(article),
@@ -80,6 +82,12 @@ export async function getNewsArticles() {
   return {
     articles: categorizedArticles,
     sources,
-    allFailed: results.every((result) => result.status === "rejected"),
+    allFailed:
+      results.length === 0 ||
+      results.every((result) => result.status === "rejected"),
   };
+}
+
+export async function getNewsArticles() {
+  return getCachedNews(loadFreshNewsArticles);
 }
