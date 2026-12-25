@@ -1,60 +1,17 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import ArticleCard from "./ArticleCard";
 import NewsCategories from "./NewsCategories";
-import { fetchNewsArticles } from "../services/newsApi";
 
 import "./LatestNews.css";
 
-function LatestNews() {
-  const [articles, setArticles] = useState([]);
+function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
   const [selectedCategory, setSelectedCategory] = useState("All News");
-
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [retryCount, setRetryCount] = useState(0);
-  const [cacheStatus, setCacheStatus] = useState(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadNews() {
-      setIsLoading(true);
-      setError(null);
-
-      try {
-        const data = await fetchNewsArticles(controller.signal);
-
-        if (controller.signal.aborted) return;
-
-        setArticles(data.articles);
-        setCacheStatus(data.cache?.status ?? null);
-      } catch (err) {
-        if (controller.signal.aborted) return;
-
-        setError(err.message);
-        setArticles([]);
-        setCacheStatus(null);
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsLoading(false);
-        }
-      }
-    }
-
-    loadNews();
-
-    return () => controller.abort();
-  }, [retryCount]);
 
   const filteredArticles =
     selectedCategory === "All News"
       ? articles
       : articles.filter((article) => article.category === selectedCategory);
-
-  function handleRetry() {
-    setRetryCount((count) => count + 1);
-  }
 
   return (
     <section
@@ -71,11 +28,7 @@ function LatestNews() {
 
             <p className="section-description">
               Explore cybersecurity threats, vulnerabilities, and security
-              developments.
-            </p>
-
-            <p className="latest-news-notice">
-              Demo articles — live RSS feeds coming soon
+              developments from trusted publishers.
             </p>
           </div>
         </div>
@@ -97,7 +50,7 @@ function LatestNews() {
             <button
               type="button"
               className="latest-news-retry"
-              onClick={handleRetry}
+              onClick={onRetry}
             >
               Try Again
             </button>
@@ -105,8 +58,8 @@ function LatestNews() {
         ) : (
           <>
             {cacheStatus === "stale" && (
-              <p>
-                Showing recently cached articles because the news sources are
+              <p className="latest-news-warning" role="status">
+                Showing recently cached articles because news sources are
                 temporarily unavailable.
               </p>
             )}
