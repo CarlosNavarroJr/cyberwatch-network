@@ -15,7 +15,21 @@ function normalizeArticle(item, source) {
   try {
     articleUrl = new URL(item.link);
 
-    if (!["http:", "https:"].includes(articleUrl.protocol)) {
+    const feedUrl = new URL(source.url);
+    const publisherHost = feedUrl.hostname.toLowerCase();
+    const articleHost = articleUrl.hostname.toLowerCase();
+
+    const baseDomain = publisherHost.replace(/^www\./, "");
+
+    const isPublisherDomain =
+      articleHost === baseDomain || articleHost === `www.${baseDomain}`;
+
+    if (
+      articleUrl.protocol !== "https:" ||
+      !isPublisherDomain ||
+      articleUrl.username ||
+      articleUrl.password
+    ) {
       return null;
     }
   } catch {
