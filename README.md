@@ -37,6 +37,90 @@ RSS sources and organize stories by category.
 - Express
 - RSS feed parsing
 
+## Backend API
+
+CyberWatchNetwork uses Node.js and Express to
+aggregate cybersecurity headlines from RSS feeds.
+
+### Current RSS Sources
+
+- BleepingComputer
+- SecurityWeek
+
+### Backend Features
+
+- Multi-source RSS aggregation
+- Article normalization
+- Source attribution
+- URL-based deduplication
+- Keyword-based categorization
+- In-memory news caching
+- Cached fallback during upstream outages
+- JSON API with error handling
+
+### Running the Backend
+
+From the project root:
+
+```bash
+cd server
+npm install
+npm run dev
+```
+
+The backend defaults to port 4000.
+
+### API Endpoints
+
+GET /api/health
+
+- Returns the API health status.
+
+GET /api/news
+
+- Returns articles, source information, and cache status.
+
+### Running the Frontend
+
+Open a second terminal:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+During development, Vite proxies /api requests
+to the Express backend.
+
+### Running Tests
+
+```bash
+cd server
+npm test
+```
+
+### Current Limitations
+
+- Article classification is rule-based and may be imperfect.
+- Article sorting currently uses calendar dates.
+- The cache is stored in process memory and resets on restart.
+- Partial publisher failures can replace more complete cached results.
+- RSS retry backoff and further URL protections require hardening.
+- Production API routing is not configured yet.
+- Newsletter subscriptions and original video publishing
+  are not active.
+
+### Project Status
+
+Phase 3: Full-stack development and integration.
+
+The React frontend displays cybersecurity headlines
+retrieved through the Express RSS aggregation API.
+
+Production deployment is planned after additional
+testing and security hardening.
+
 ## Getting Started
 
 ### Requirements

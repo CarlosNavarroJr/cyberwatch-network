@@ -8,18 +8,33 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 import { featuredArticle } from "./data/featuredArticle";
+import { useNews } from "./hooks/useNews";
 
 import "./App.css";
 
 function App() {
+  const { articles, isLoading, error, cacheStatus, retry } = useNews();
+
+  const liveFeaturedArticle = articles.find(
+    (article) => article.title && article.url && article.description,
+  );
+
+  const heroArticle = liveFeaturedArticle ?? featuredArticle;
+
   return (
     <div className="app">
       <Navbar />
 
       <main>
-        <Hero article={featuredArticle} />
+        <Hero article={heroArticle} isLive={Boolean(liveFeaturedArticle)} />
 
-        <LatestNews />
+        <LatestNews
+          articles={articles}
+          isLoading={isLoading}
+          error={error}
+          cacheStatus={cacheStatus}
+          onRetry={retry}
+        />
 
         <VideoGallery />
 

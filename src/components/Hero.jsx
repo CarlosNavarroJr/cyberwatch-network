@@ -1,11 +1,15 @@
 import "./Hero.css";
 
-function Hero({ article }) {
+function Hero({ article, isLive = false }) {
   return (
     <section id="home" className="hero" aria-labelledby="hero-title">
       <div className="container hero-layout">
         <div className="hero-content">
-          <span className="hero-category">Featured • {article.category}</span>
+          <span className="hero-category">
+            {isLive ? "Latest News" : "Featured Resources"}
+            {" . "}
+            {article.category}
+          </span>
 
           <h1 id="hero-title" className="hero-title">
             {article.title}
@@ -20,12 +24,17 @@ function Hero({ article }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Read Security Guidance
+              {isLive ? "Read Original Story" : "Read Security Guidance"}
               <span aria-hidden="true">↗</span>
             </a>
           </div>
 
           <p className="hero-source">Source: {article.source}</p>
+          {!isLive && (
+            <p className="hero-source">
+              Featured guidance displayed while live news is unavailable.
+            </p>
+          )}
         </div>
 
         <div className="hero-visual" aria-hidden="true">

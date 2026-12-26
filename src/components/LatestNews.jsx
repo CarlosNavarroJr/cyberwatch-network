@@ -3,18 +3,15 @@ import { useState } from "react";
 import ArticleCard from "./ArticleCard";
 import NewsCategories from "./NewsCategories";
 
-import { newsArticles } from "../data/newsArticles";
-import { ALL_NEWS_CATEGORY } from "../data/categories";
-
 import "./LatestNews.css";
 
-function LatestNews() {
-  const [selectedCategory, setSelectedCategory] = useState(ALL_NEWS_CATEGORY);
+function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
+  const [selectedCategory, setSelectedCategory] = useState("All News");
 
   const filteredArticles =
-    selectedCategory === ALL_NEWS_CATEGORY
-      ? newsArticles
-      : newsArticles.filter((article) => article.category === selectedCategory);
+    selectedCategory === "All News"
+      ? articles
+      : articles.filter((article) => article.category === selectedCategory);
 
   return (
     <section
@@ -31,11 +28,7 @@ function LatestNews() {
 
             <p className="section-description">
               Explore cybersecurity threats, vulnerabilities, and security
-              developments.
-            </p>
-
-            <p className="latest-news-notice">
-              Demo articles — live RSS feeds coming soon
+              developments from trusted publishers.
             </p>
           </div>
         </div>
@@ -45,20 +38,50 @@ function LatestNews() {
           onCategoryChange={setSelectedCategory}
         />
 
-        <p className="latest-news-results" role="status" aria-live="polite">
-          Showing {filteredArticles.length} of {newsArticles.length} articles
-        </p>
+        {isLoading ? (
+          <p className="latest-news-message" role="status">
+            Loading cybersecurity news...
+          </p>
+        ) : error ? (
+          <div className="latest-news-message" role="alert">
+            <p>Unable to load cybersecurity news.</p>
+            <p>{error}</p>
 
-        {filteredArticles.length > 0 ? (
-          <div className="latest-news-grid">
-            {filteredArticles.map((article) => (
-              <ArticleCard key={article.id} article={article} />
-            ))}
+            <button
+              type="button"
+              className="latest-news-retry"
+              onClick={onRetry}
+            >
+              Try Again
+            </button>
           </div>
         ) : (
-          <p className="latest-news-empty">
-            No articles are currently available.
-          </p>
+          <>
+            {cacheStatus === "stale" && (
+              <p className="latest-news-warning" role="status">
+                Showing recently cached articles because news sources are
+                temporarily unavailable.
+              </p>
+            )}
+
+            <p className="latest-news-results" role="status">
+              Showing {filteredArticles.length} of {articles.length} articles
+            </p>
+
+            {filteredArticles.length > 0 ? (
+              <div className="latest-news-grid">
+                {filteredArticles.map((article) => (
+                  <ArticleCard key={article.id} article={article} />
+                ))}
+              </div>
+            ) : (
+              <p className="latest-news-empty">
+                {articles.length === 0
+                  ? "No cybersecurity articles are currently available."
+                  : "No articles are available in this category."}
+              </p>
+            )}
+          </>
         )}
       </div>
     </section>
