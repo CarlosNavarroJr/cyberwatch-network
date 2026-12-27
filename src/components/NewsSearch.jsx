@@ -7,7 +7,7 @@ function NewsSearch({ searchQuery, onSearchChange }) {
         Search Cybersecurity News
       </label>
 
-      <div>
+      <div className="news-search-container">
         <svg
           className="news-search-icon"
           viewBox="0 0 24 24"
