@@ -2,16 +2,21 @@ import { useState } from "react";
 
 import ArticleCard from "./ArticleCard";
 import NewsCategories from "./NewsCategories";
+import NewsSearch from "./NewsSearch";
+
+import { filterArticles } from "../utils/filterArticles";
 
 import "./LatestNews.css";
 
 function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
   const [selectedCategory, setSelectedCategory] = useState("All News");
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const filteredArticles =
-    selectedCategory === "All News"
-      ? articles
-      : articles.filter((article) => article.category === selectedCategory);
+  const filteredArticles = filterArticles(
+    articles,
+    searchQuery,
+    selectedCategory,
+  );
 
   return (
     <section
@@ -32,6 +37,8 @@ function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
             </p>
           </div>
         </div>
+
+        <NewsSearch searchQuery={searchQuery} onSearchChange={setSearchQuery} />
 
         <NewsCategories
           selectedCategory={selectedCategory}
@@ -78,7 +85,9 @@ function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
               <p className="latest-news-empty">
                 {articles.length === 0
                   ? "No cybersecurity articles are currently available."
-                  : "No articles are available in this category."}
+                  : searchQuery.trim()
+                    ? "No articles match your search. Try another keyword or category."
+                    : "No articles are available in this category."}
               </p>
             )}
           </>

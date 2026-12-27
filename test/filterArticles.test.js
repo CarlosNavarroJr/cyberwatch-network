@@ -1,0 +1,87 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import { filterArticles } from "../src/utils/filterArticles";
+
+const articles = [
+  {
+    id: "1",
+    title: "Ransomware Attack Reported",
+    description: "Organizations review their defenses.",
+    category: "Ransomware",
+    source: "BleepingComputer",
+  },
+  {
+    id: "2",
+    title: "Ransomware Attack Reported",
+    description: "Organizations review their defenses.",
+    category: "Ransomware",
+    source: "BleepingComputer",
+  },
+  {
+    id: "3",
+    title: "Researchers Investigate Suspicious Software",
+    description: "A new malware campaign was identified.",
+    category: "Malware",
+    source: "SecurityWeek",
+  },
+];
+
+test("returns all articles for an empty search", () => {
+  const results = filterArticles(articles);
+
+  assert.equal(results.length, 3);
+});
+
+test("searches headlines without case sensitivity", () => {
+  const results = filterArticles(articles, "RANSOMWARE");
+
+  assert.equal(results.length, 1);
+  assert.equal(results[0].id, "1");
+});
+
+test("searches article descriptions", () => {
+  const results = filterArticles(articles, "Microsoft");
+
+  assert.equal(results.length, 1);
+  assert.equal(results[0].id, "2");
+});
+
+test("searches publisher names", () => {
+  const results = filterArticles(articles, "SecurityWeek");
+
+  assert.equal(results.length, 2);
+});
+
+test("ignores surrounding whitespace", () => {
+  const results = filterArticles(articles, " malware ");
+
+  assert.equal(results.length, 1);
+});
+
+test("combines category and search filters", () => {
+  const results = filterArticles(articles, "SecurityWeek", "Cloud Security");
+
+  assert.equal(results.length, 1);
+  assert.equal(results[0].id, "2");
+});
+
+test("returns no results for conflicting filters", () => {
+  const results = filterArticles(articles, "ransomware", "Malware");
+
+  assert.equal(results.length, 0);
+});
+
+test("handles missing optional article fields", () => {
+  const results = filterArticles([{ title: "Security Update" }], "unknown");
+
+  assert.equal(results.length, 0);
+});
+
+test("does not modify the original article array", () => {
+  const original = structuredClone(articles);
+
+  filterArticles(articles, "malware");
+
+  assert.deepEqual(articles, original);
+});
