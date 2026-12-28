@@ -5,7 +5,7 @@ import NewsCategories from "./NewsCategories";
 import NewsSearch from "./NewsSearch";
 import PublisherFilter from "./PublisherFilter";
 
-import { getPublishers } from "./utils/getPublishers";
+import { getPublishers } from "../utils/getPublishers";
 import { filterArticles } from "../utils/filterArticles";
 
 import "./LatestNews.css";
