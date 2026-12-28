@@ -3,7 +3,9 @@ import { useState } from "react";
 import ArticleCard from "./ArticleCard";
 import NewsCategories from "./NewsCategories";
 import NewsSearch from "./NewsSearch";
+import PublisherFilter from "./PublisherFilter";
 
+import { getPublishers } from "./utils/getPublishers";
 import { filterArticles } from "../utils/filterArticles";
 
 import "./LatestNews.css";
@@ -11,11 +13,19 @@ import "./LatestNews.css";
 function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
   const [selectedCategory, setSelectedCategory] = useState("All News");
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedPublisher, setSelectedPublisher] = useState("");
+
+  const publishers = getPublishers(articles);
+
+  const activePublisher = publishers.includes(selectedPublisher)
+    ? selectedPublisher
+    : "";
 
   const filteredArticles = filterArticles(
     articles,
     searchQuery,
     selectedCategory,
+    activePublisher,
   );
 
   return (
@@ -39,6 +49,12 @@ function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
         </div>
 
         <NewsSearch searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+
+        <PublisherFilter
+          publishers={publishers}
+          selectedPublisher={activePublisher}
+          onPublisherChange={setSelectedPublisher}
+        />
 
         <NewsCategories
           selectedCategory={selectedCategory}
@@ -85,9 +101,7 @@ function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
               <p className="latest-news-empty">
                 {articles.length === 0
                   ? "No cybersecurity articles are currently available."
-                  : searchQuery.trim()
-                    ? "No articles match your search. Try another keyword or category."
-                    : "No articles are available in this category."}
+                  : "No articles match your search, publisher, or category. Try changing your filters."}
               </p>
             )}
           </>

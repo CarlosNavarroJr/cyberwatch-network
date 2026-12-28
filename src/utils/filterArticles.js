@@ -2,12 +2,16 @@ export function filterArticles(
   articles,
   searchQuery = "",
   selectedCategory = "All News",
+  selectedPublisher = "",
 ) {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   return articles.filter((article) => {
     const matchesCategory =
       selectedCategory === "All News" || article.category === selectedCategory;
+
+    const matchesPublisher =
+      !selectedPublisher || article.source?.trim() === selectedPublisher;
 
     const searchableFields = [
       article.title,
@@ -16,7 +20,7 @@ export function filterArticles(
       article.source,
     ];
 
-    const matchSearch =
+    const matchesSearch =
       normalizedQuery === "" ||
       searchableFields.some(
         (field) =>
@@ -24,6 +28,6 @@ export function filterArticles(
           field.toLowerCase().includes(normalizedQuery),
       );
 
-    return matchesCategory && matchSearch;
+    return matchesCategory && matchesPublisher && matchesSearch;
   });
 }

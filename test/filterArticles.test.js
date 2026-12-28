@@ -85,3 +85,46 @@ test("does not modify the original article array", () => {
 
   assert.deepEqual(articles, original);
 });
+
+test("filters articles by publisher", () => {
+  const results = filterArticles(articles, "", "All News", "SecurityWeek");
+
+  assert.equal(results.length, 2);
+
+  assert.ok(results.every((article) => article.source === "SecurityWeek"));
+});
+
+test("returns all publishers when none is selected", () => {
+  const results = filterArticles(articles, "", "All News", "");
+
+  assert.equal(results.length, 3);
+});
+
+test("combines publisher, category, and search", () => {
+  const results = filterArticles(
+    articles,
+    "Microsoft",
+    "Cloud Security",
+    "SecurityWeek",
+  );
+
+  assert.equal(results.length, 1);
+  assert.equal(results[0].id, "2");
+});
+
+test("returns no results for conflicting publishers", () => {
+  const results = filterArticles(
+    articles,
+    "ransomware",
+    "All News",
+    "SecurityWeek",
+  );
+
+  assert.equal(results.length, 0);
+});
+
+test("requires an exact publisher match", () => {
+  const results = filterArticles(articles, "", "All News", "Security");
+
+  assert.equal(results.length, 0);
+});
