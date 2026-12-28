@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { filterArticles } from "../src/utils/filterArticles";
+import { filterArticles } from "../src/utils/filterArticles.js";
 
 const articles = [
   {
