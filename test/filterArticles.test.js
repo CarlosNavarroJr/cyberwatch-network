@@ -13,10 +13,10 @@ const articles = [
   },
   {
     id: "2",
-    title: "Ransomware Attack Reported",
-    description: "Organizations review their defenses.",
-    category: "Ransomware",
-    source: "BleepingComputer",
+    title: "New Cloud Security Update",
+    description: "Microsoft releases security guidance.",
+    category: "Cloud Security",
+    source: "SecurityWeek",
   },
   {
     id: "3",
