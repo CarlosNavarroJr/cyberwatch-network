@@ -53,6 +53,8 @@ function normalizeArticle(item, source) {
     .trim()
     .slice(0, 160);
 
+  const publishedAtISO = publishedDate.toISOString();
+
   return {
     id: `${source.id}:${articleUrl.href}`,
     title: item.title.trim(),
@@ -60,6 +62,7 @@ function normalizeArticle(item, source) {
     category: "Uncategorized",
     source: source.name,
     publishedAt: publishedDate.toISOString().slice(0, 10),
+    publishedAtISO,
     imageUrl: null,
     visual: "intelligence",
     url: articleUrl.href,

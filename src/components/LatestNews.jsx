@@ -4,9 +4,11 @@ import ArticleCard from "./ArticleCard";
 import NewsCategories from "./NewsCategories";
 import NewsSearch from "./NewsSearch";
 import PublisherFilter from "./PublisherFilter";
+import NewsSort from "./NewsSort";
 
 import { getPublishers } from "../utils/getPublishers";
 import { filterArticles } from "../utils/filterArticles";
+import { sortArticles } from "../utils/sortArticles";
 
 import "./LatestNews.css";
 
@@ -14,6 +16,7 @@ function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
   const [selectedCategory, setSelectedCategory] = useState("All News");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPublisher, setSelectedPublisher] = useState("");
+  const [sortOrder, setSortOrder] = useState("newest");
 
   const publishers = getPublishers(articles);
 
@@ -27,6 +30,8 @@ function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
     selectedCategory,
     activePublisher,
   );
+
+  const sortedArticles = sortArticles(filteredArticles, sortOrder);
 
   return (
     <section
@@ -50,11 +55,15 @@ function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
 
         <NewsSearch searchQuery={searchQuery} onSearchChange={setSearchQuery} />
 
-        <PublisherFilter
-          publishers={publishers}
-          selectedPublisher={activePublisher}
-          onPublisherChange={setSelectedPublisher}
-        />
+        <div className="latest-news-controls">
+          <PublisherFilter
+            publishers={publishers}
+            selectedPublisher={activePublisher}
+            onPublisherChange={setSelectedPublisher}
+          />
+
+          <NewsSort sortOrder={sortOrder} onSortChange={setSortOrder} />
+        </div>
 
         <NewsCategories
           selectedCategory={selectedCategory}
@@ -93,7 +102,7 @@ function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
 
             {filteredArticles.length > 0 ? (
               <div className="latest-news-grid">
-                {filteredArticles.map((article) => (
+                {sortedArticles.map((article) => (
                   <ArticleCard key={article.id} article={article} />
                 ))}
               </div>

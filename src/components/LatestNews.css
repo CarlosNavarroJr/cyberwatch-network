@@ -86,6 +86,38 @@
   font-size: 0.9rem;
 }
 
+.latest-news-controls {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 320px));
+
+  align-items: start;
+  gap: 1.25rem;
+
+  margin-bottom: 2rem;
+}
+
+.latest-news-controls .publisher-filter {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .latest-news-controls {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+
+    margin-bottom: 1.5rem;
+  }
+
+  .latest-news-controls .publisher-filter,
+  .latest-news-controls .news-sort {
+    max-width: 100%;
+  }
+}
+
 /* Tablets */
 @media (max-width: 1000px) {
   .latest-news-grid {

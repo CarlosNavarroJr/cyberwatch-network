@@ -75,8 +75,8 @@ async function loadFreshNewsArticles() {
     category: categorizeArticle(article),
   }));
 
-  categorizedArticles.sort((a, b) =>
-    b.publishedAt.localeCompare(a.publishedAt),
+  categorizedArticles.sort(
+    (a, b) => Date.parse(b.publishedAtISO) - Date.parse(a.publishedAtISO),
   );
 
   return {

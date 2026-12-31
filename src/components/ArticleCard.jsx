@@ -1,31 +1,29 @@
 import "./ArticleCard.css";
 
-const publicationDateFormatter = new Intl.DateTimeFormat("en-US", {
-  year: "numeric",
-  month: "short",
-  day: "numeric",
-  timeZone: "UTC",
-});
-
 function ArticleCard({ article }) {
-  const publicationDate = parsePublicationDate(article.publishedAt);
+  const dateValue = article.publishedAtISO ?? article.publishedAt;
 
-  function parsePublicationDate(value) {
-    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-      return null;
-    }
+  const publishedDate = new Date(dateValue);
 
-    const date = new Date(`${value}T00:00:00Z`);
+  const hasValidDate =
+    dateValue != null && !Number.isNaN(publishedDate.getTime());
 
-    if (
-      !Number.isFinite(date.getTime()) ||
-      date.toISOString().slice(0, 10) !== value
-    ) {
-      return null;
-    }
-
-    return date;
-  }
+  const formattedDate = hasValidDate
+    ? new Intl.DateTimeFormat("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        ...(article.publishedAtISO
+          ? {
+              hour: "numeric",
+              minute: "2-digit",
+              timeZoneName: "short",
+            }
+          : {
+              timeZone: "UTC",
+            }),
+      }).format(publishedDate)
+    : "Date unavailable";
 
   return (
     <article className="article-card">
@@ -52,12 +50,10 @@ function ArticleCard({ article }) {
         <div className="article-card-meta">
           <span>{article.source}</span>
 
-          {publicationDate ? (
-            <time dateTime={article.publishedAt}>
-              {publicationDateFormatter.format(publicationDate)}
-            </time>
+          {hasValidDate ? (
+            <time dateTime={dateValue}>{formattedDate}</time>
           ) : (
-            <span>Publication date unavailable</span>
+            <span>Date unavailable</span>
           )}
         </div>
 
