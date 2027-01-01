@@ -5,10 +5,12 @@ import NewsCategories from "./NewsCategories";
 import NewsSearch from "./NewsSearch";
 import PublisherFilter from "./PublisherFilter";
 import NewsSort from "./NewsSort";
+import LoadMoreButton from "./LoadMoreButton";
 
 import { getPublishers } from "../utils/getPublishers";
 import { filterArticles } from "../utils/filterArticles";
 import { sortArticles } from "../utils/sortArticles";
+import { ARTICLES_PER_PAGE, paginateArticles } from "../utils/paginateArticles";
 
 import "./LatestNews.css";
 
@@ -17,6 +19,7 @@ function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPublisher, setSelectedPublisher] = useState("");
   const [sortOrder, setSortOrder] = useState("newest");
+  const [visibleCount, setVisibleCount] = useState(ARTICLES_PER_PAGE);
 
   const publishers = getPublishers(articles);
 
@@ -32,6 +35,33 @@ function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
   );
 
   const sortedArticles = sortArticles(filteredArticles, sortOrder);
+
+  const { visibleArticles, remainingCount, hasMore, nextBatchSize } =
+    paginateArticles(sortedArticles, visibleCount);
+
+  function handleLoadMore() {
+    setVisibleCount((currentCount) => currentCount + ARTICLES_PER_PAGE);
+  }
+
+  function handleSearchChange(value) {
+    setSearchQuery(value);
+    setVisibleCount(ARTICLES_PER_PAGE);
+  }
+
+  function handleCategoryChange(value) {
+    setSelectedCategory(value);
+    setVisibleCount(ARTICLES_PER_PAGE);
+  }
+
+  function handlePublisherChange(value) {
+    setSelectedPublisher(value);
+    setVisibleCount(ARTICLES_PER_PAGE);
+  }
+
+  function handleSortChange(value) {
+    setSortOrder(value);
+    setVisibleCount(ARTICLES_PER_PAGE);
+  }
 
   return (
     <section
@@ -53,21 +83,24 @@ function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
           </div>
         </div>
 
-        <NewsSearch searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+        <NewsSearch
+          searchQuery={searchQuery}
+          onSearchChange={handleSearchChange}
+        />
 
         <div className="latest-news-controls">
           <PublisherFilter
             publishers={publishers}
             selectedPublisher={activePublisher}
-            onPublisherChange={setSelectedPublisher}
+            onPublisherChange={handlePublisherChange}
           />
 
-          <NewsSort sortOrder={sortOrder} onSortChange={setSortOrder} />
+          <NewsSort sortOrder={sortOrder} onSortChange={handleSortChange} />
         </div>
 
         <NewsCategories
           selectedCategory={selectedCategory}
-          onCategoryChange={setSelectedCategory}
+          onCategoryChange={handleCategoryChange}
         />
 
         {isLoading ? (
@@ -97,15 +130,26 @@ function LatestNews({ articles, isLoading, error, cacheStatus, onRetry }) {
             )}
 
             <p className="latest-news-results" role="status">
-              Showing {filteredArticles.length} of {articles.length} articles
+              Showing {visibleArticles.length} of {filteredArticles.length}{" "}
+              matching articles
             </p>
 
             {filteredArticles.length > 0 ? (
-              <div className="latest-news-grid">
-                {sortedArticles.map((article) => (
-                  <ArticleCard key={article.id} article={article} />
-                ))}
-              </div>
+              <>
+                <div id="news-article-grid" className="latest-news-grid">
+                  {visibleArticles.map((article) => (
+                    <ArticleCard key={article.id} article={article} />
+                  ))}
+                </div>
+
+                {hasMore && (
+                  <LoadMoreButton
+                    remainingCount={remainingCount}
+                    nextBatchSize={nextBatchSize}
+                    onLoadMore={handleLoadMore}
+                  />
+                )}
+              </>
             ) : (
               <p className="latest-news-empty">
                 {articles.length === 0
